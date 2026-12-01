@@ -1,18 +1,18 @@
 
 variable "region" {
-  description = "AWS region where to create resources"
+  description = "Regione AWS in cui creare le risorse"
   type        = string
   default     = "eu-central-1" # Francoforte
 }
 
 variable "bucket_name" {
-  description = "Name of the S3 bucket"
+  description = "Nome del bucket S3 (unico in tutto AWS)"
   type        = string
   default     = "alnao-dev-terraform-esempio01-buckets3"
 }
 
 variable "tags" {
-  description = "Tags to apply to resources"
+  description = "Tag standard applicati a tutte le risorse (il Name viene sovrascritto su ogni risorsa)"
   type        = map(string)
   default = {
     Name        = "aws-esempio01.bucket"
@@ -24,19 +24,19 @@ variable "tags" {
   }
 }
 variable "versioning_enabled" {
-  description = "Enable versioning on the bucket"
+  description = "Abilita il versioning sul bucket"
   type        = bool
   default     = true
 }
 
 variable "force_destroy" {
-  description = "Force destroy bucket even if not empty"
+  description = "Permette il destroy del bucket anche se contiene oggetti (comprese le versioni)"
   type        = bool
   default     = false
 }
 
 variable "acl" {
-  description = "Canned ACL to apply"
+  description = "ACL predefinita (non usata: il bucket resta privato con Object Ownership di default)"
   type        = string
   default     = "private"
 }

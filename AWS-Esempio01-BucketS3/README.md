@@ -10,21 +10,8 @@ Questo modulo Terraform crea un bucket S3 parametrico su AWS, con region di defa
 - `versioning_enabled`: Abilita versioning (default: true)
 - `force_destroy`: Cancella bucket anche se non vuoto
 
-**Esempio di utilizzo**
-```hcl
-module "bucket" {
-  source              = "./Esempio01BucketS3"
-  region              = "eu-central-1"
-  bucket_name         = "esempio01bucketS3-alnao"
-  tags                = {
-    Environment = "Test"
-    Owner       = "alnao"
-    Example     = "Esempio01bucketS3"
-  }
-  versioning_enabled  = true
-  force_destroy       = false
-}
-```
+**Tag**
+Il bucket ha i tag standard del repository (`Environment`, `Project`, `Owner`, `CostCenter`, `ManagedBy`) definiti nella variabile `tags`, con `Name = aws-esempio01.bucket`. La configurazione del versioning non e' una risorsa taggabile.
 
 **Comandi principali**
 1. Inizializza la cartella:
@@ -39,14 +26,40 @@ module "bucket" {
    ```bash
    terraform apply -var 'bucket_name=alnao-dev-terraform-esempio01-buckets3'
    ```
-4. Distruggi le risorse:
-   ```bash
-   terraform destroy
-   ```
 
 **Note**
 - Lo stato remoto viene salvato nel bucket `alnao-dev-terraform` con chiave `Esempio01bucketS3/terraform.tfstate`.
 - Modifica le variabili nel file `variables.tf` o tramite CLI/TFVARS per personalizzare il comportamento.
+- Il nome del bucket e' unico in tutto AWS: se `alnao-dev-terraform-esempio01-buckets3` e' gia' usato, passa un altro nome con `-var bucket_name=...` (anche nei comandi di pulizia).
+
+
+## Costi
+Prezzi indicativi del listino AWS per `eu-central-1` (dicembre 2026), da verificare su [calculator.aws](https://calculator.aws/):
+- **Bucket vuoto**: nessun costo, S3 non ha costi fissi.
+- **Storage S3 Standard**: circa 0,0245 $ per GB al mese. Con il versioning attivo si pagano anche le versioni precedenti degli oggetti sovrascritti o cancellati.
+- **Richieste**: circa 0,0054 $ ogni 1.000 PUT/LIST e 0,00043 $ ogni 1.000 GET.
+- **Free tier** (solo nei primi 12 mesi dell'account): 5 GB di storage, 2.000 PUT e 20.000 GET al mese.
+
+Per i pochi file di prova di questo esempio il costo e' praticamente nullo (meno di 0,01 $ al mese). Il costo resta finche' gli oggetti e le loro versioni restano nel bucket.
+
+
+## Pulizia
+Con `force_destroy = false` (default) il `destroy` fallisce se il bucket contiene oggetti o versioni. Il modo piu' semplice per svuotarlo, comprese le versioni, e' attivare `force_destroy` prima del destroy:
+```bash
+terraform apply -var force_destroy=true
+terraform destroy -var force_destroy=true
+```
+Verifica finale che non sia rimasta nessuna risorsa dell'esempio:
+```bash
+aws resourcegroupstaggingapi get-resources --region eu-central-1 \
+  --tag-filters Key=Project,Values=Development.aws.terraform01-BucketS3
+```
+
+
+## Changelog
+| Data | Modifica |
+|------|----------|
+| 2026-12-01 | Tag `Name` per risorsa, descrizioni delle variabili in italiano, sezioni Costi e Pulizia con verifica finale dei tag, rimosso l'esempio d'uso come modulo (percorso e tag non validi) |
 
 
 # &lt; AlNao /&gt;

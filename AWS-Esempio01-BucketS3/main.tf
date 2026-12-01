@@ -11,10 +11,14 @@ provider "aws" {
   region = var.region
 }
 
+locals {
+  common_tags = var.tags
+}
+
 resource "aws_s3_bucket" "example" {
   bucket        = var.bucket_name
   force_destroy = var.force_destroy
-  tags          = var.tags
+  tags          = merge(local.common_tags, { Name = "aws-esempio01.bucket" })
 }
 
 resource "aws_s3_bucket_versioning" "this" {

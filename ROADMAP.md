@@ -28,4 +28,4 @@ Qui elencati alcuni appunti liberi di cose che vorrei fare
         StartLabelDetection → SNS → GetLabelDetection, orchestrato con Step Functions (Esempio07). Ottieni le label con i timestamp: la pagina web diventa un player con una timeline cliccabile ("vai al minuto in cui compare l'auto"). È l'unico della lista che ti insegna il pattern job asincrono con notifica, che nel repository manca.
     - Rekognition vs Bedrock, stessa immagine: Un esempio "duello": la stessa foto passa a DetectLabels e a un modello multimodale su Bedrock, e la pagina mostra le due risposte affiancate con tempi e costi. Originale, onesto, e risponde alla domanda che oggi si fanno tutti — quando conviene ancora l'API specializzata?. Nel repository Bedrock non c'è ancora.
 
-- evoluzione Esempio16 con anche "moderazione", se rientra spostare immagine e tabella, usare SNS
+- evoluzione Esempio33 con anche "moderazione", se rientra spostare immagine e tabella, usare SNS
